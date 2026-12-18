@@ -9,9 +9,9 @@ const PROJECTS = [
     problem: "Operations teams were juggling fragmented screens across Customers, Payments Ledger, Fixed FX, Discounts, Invoices, and Renewals with inconsistent UX and PDF overlap bugs.",
     built: "Led the Finance/Ops UI overhaul, fixed invoice PDF reference/terms/footer overlap bugs, supported cross-border payments local/dev setup, and prototyped 6 cohesive back-office HTML/CSS/JS screens.",
     highlights: [
-      "459-line shared Finance UI system (KpiFilterCard, FinanceTableShell, portal HelpPopover) across 6 routes",
-      "Pure-TypeScript raw PDF generator with Helvetica font-width alignment, Bezier cards & Paystack link annotations",
-      "Cloud Run GCS cache hydration cutting cold-starts from ~15 min to ~2s & 20+ back-office screen audits"
+      "Redesigned Finance/Ops home dashboard & 6-route shared UI chrome across core back-office views",
+      "Reworked invoice PDF layouts, reference formatting, terms ordering/spacing & footer overlap",
+      "Audited 20+ back-office screens & prototyped 6 unified workflows in HTML/CSS/JS"
     ],
     tags: ["React", "TypeScript", "Go", "Design Systems", "UI/UX"],
     links: []
