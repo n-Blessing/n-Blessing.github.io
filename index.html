@@ -16,10 +16,10 @@
       </div>
       <nav class="nav" aria-label="Primary">
         <a href="#work">Selected Work</a>
+        <a href="#proof">Architecture</a>
         <a href="#skills">Capabilities</a>
         <a href="#notes">Field Notes</a>
         <a href="#experience">Timeline</a>
-        <a href="#contact">Contact</a>
       </nav>
       <div class="masthead-right">
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle paper or ink theme">Ink Mode</button>
@@ -54,11 +54,12 @@
           </div>
           <div>
             <dt>Latest Milestone</dt>
-            <dd>StartTech EKS Platform graded TRUE (Dec 17) · Project Bedrock 49/49 checks</dd>
+            <dd>StartTech EKS Passed (Zero Revisions) · Project Bedrock 49/49 checks</dd>
           </div>
         </dl>
 
         <div class="rail-actions">
+          <a class="pill-cta" href="cv.pdf" download="Blessing_Namara_CV.pdf">Download CV (PDF)</a>
           <button class="btn-outline" id="copy-email-btn" type="button">Copy blessingnmr5@gmail.com</button>
           <div class="social-links">
             <a href="https://github.com/n-Blessing" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -73,37 +74,41 @@
         <p class="kicker">Builder's Note</p>
         <h1>I turn messy product and cloud problems into calm, working software.</h1>
         <p class="lead">
-          Two years of supporting US fintech customers taught me exactly where real users get stuck. Today, I pair that product instinct with hands-on systems engineering: one week I am overhauling a cross-border payments console in React and Go, and the next I am architecting an 11-microservice Amazon EKS cluster with passwordless GitHub OIDC, Helm, and Prometheus observability.
+          Three years of supporting US fintech and high-volume product users taught me exactly where real people get stuck. Today, I pair that product instinct with hands-on systems engineering: one week I am overhauling a cross-border payments console in React and Go, and the next I am architecting an 11-microservice Amazon EKS cluster with passwordless GitHub OIDC, Helm, and Prometheus observability.
         </p>
 
         <div class="looking-for-box" aria-label="Target Roles">
           <span class="lf-label">What I'm Looking For</span>
           <p><strong>Product &amp; Cloud Engineer</strong> roles (full-time or contract, remote) where I can own features end to end: building React/TypeScript &amp; Go interfaces, refining UI/UX systems, and shipping reliable AWS, EKS, Terraform, and CI/CD infrastructure.</p>
+          <div class="hero-action-row">
+            <a class="pill-cta" href="cv.pdf" download="Blessing_Namara_CV.pdf">Download CV (PDF)</a>
+            <a class="btn-outline-link" href="#proof">View Architecture Diagrams &amp; Proof</a>
+          </div>
         </div>
 
         <div class="mobile-dash" aria-label="Mobile Quick Navigation">
           <button class="mdash-btn" data-jump="#work" type="button">Projects <span>11</span></button>
+          <button class="mdash-btn" data-jump="#proof" type="button">Diagrams <span>3</span></button>
           <button class="mdash-btn" data-jump="#skills" type="button">Capabilities <span>4</span></button>
           <button class="mdash-btn" data-jump="#notes" type="button">Field Notes <span>4</span></button>
-          <button class="mdash-btn" data-jump="#experience" type="button">Timeline <span>3</span></button>
         </div>
 
         <div class="highlight-ribbon">
-          <div class="ribbon-item">
-            <strong>64 Commits</strong>
-            <span>Production AI Support &amp; Ops</span>
-          </div>
-          <div class="ribbon-item">
-            <strong>70% Less</strong>
-            <span>Widget polling &amp; mobile QA</span>
-          </div>
           <div class="ribbon-item">
             <strong>49 / 49</strong>
             <span>Bedrock EKS audit checks</span>
           </div>
           <div class="ribbon-item">
-            <strong>20+ Views</strong>
-            <span>Finance UI audit &amp; PDF fixes</span>
+            <strong>Passed</strong>
+            <span>StartTech EKS (Zero Revisions)</span>
+          </div>
+          <div class="ribbon-item">
+            <strong>64 Commits</strong>
+            <span>Production AI Support &amp; Ops</span>
+          </div>
+          <div class="ribbon-item">
+            <strong>70/30 RAG</strong>
+            <span>70% Less Polling · 20+ UI Screens</span>
           </div>
         </div>
       </section>
@@ -123,6 +128,38 @@
         </div>
 
         <div class="editorial-list" id="project-grid"></div>
+      </section>
+
+      <section id="proof" class="block">
+        <div class="block-head">
+          <div>
+            <p class="kicker">Visual Verification</p>
+            <h2>Architecture Diagrams &amp; Live Cluster Proof</h2>
+          </div>
+        </div>
+        <div class="proof-grid">
+          <figure class="proof-card">
+            <img src="assets/bedrock-architecture.png" alt="Project Bedrock 11-microservice Amazon EKS architecture diagram" loading="lazy" />
+            <figcaption>
+              <strong>Project Bedrock Architecture (Amazon EKS v1.37)</strong>
+              <span>11 microservices, ECR image scanning, ElastiCache Redis, GitHub OIDC &amp; EKS Pod Identity.</span>
+            </figcaption>
+          </figure>
+          <figure class="proof-card">
+            <img src="assets/grafana-boutique.png" alt="Grafana cluster telemetry dashboard for Project Bedrock on Amazon EKS" loading="lazy" />
+            <figcaption>
+              <strong>Grafana Observability (kube-prometheus-stack)</strong>
+              <span>Live pod CPU, memory &amp; cluster health monitoring verified during 49/49 Bedrock checks.</span>
+            </figcaption>
+          </figure>
+          <figure class="proof-card">
+            <img src="assets/muchtodo-alb.png" alt="MuchTodo Go backend API responding through AWS Application Load Balancer" loading="lazy" />
+            <figcaption>
+              <strong>MuchTodo Go Backend via AWS ALB</strong>
+              <span>Containerized Go service on private subnet verified end-to-end behind AWS Application Load Balancer.</span>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="skills" class="block">
@@ -232,7 +269,7 @@
               <p class="xp-sub">Sem 1: 92/100 · Sem 2: 100/100 · BSc Environmental Chemistry, University of Rwanda (2022 to 2025)</p>
               <ul>
                 <li><strong>Project Bedrock:</strong> 11-microservice Online Boutique on EKS v1.37 with Terraform, ECR scanning, Redis, Secrets Manager, EKS Pod Identity, passwordless GitHub OIDC, and Prometheus/Grafana (49/49 checks).</li>
-                <li><strong>StartTech Platform:</strong> Custom VPC + NAT Gateway, EKS, Ingress ALB, Redis, MongoDB, S3 + CloudFront CDN, and Terraform S3 remote state (officially graded TRUE Dec 17).</li>
+                <li><strong>StartTech Platform:</strong> Custom VPC + NAT Gateway, EKS, Ingress ALB, Redis, MongoDB, S3 + CloudFront CDN, and Terraform S3 remote state (passed AltSchool grading with zero revisions).</li>
               </ul>
             </div>
           </article>
