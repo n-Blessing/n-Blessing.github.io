@@ -957,3 +957,10 @@ body.ink-mode .back-to-top {
   font-size: 0.82rem;
   color: var(--muted);
 }
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
