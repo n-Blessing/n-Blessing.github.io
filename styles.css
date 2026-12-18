@@ -699,3 +699,33 @@ body.ink-mode .filter-btn:hover {
 .notes-head {
   margin-top: 8px;
 }
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.cap-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--forest);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cap-card h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.cap-card p {
+  margin: 0 0 4px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
