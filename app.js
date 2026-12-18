@@ -419,3 +419,90 @@ document.getElementById("copy-email-btn").addEventListener("click", async (e) =>
 
 renderProjects("all");
 renderNotes();
+
+const backToTopBtn = document.getElementById("back-to-top");
+
+window.addEventListener("scroll", () => {
+  if (!backToTopBtn) return;
+  backToTopBtn.classList.toggle("visible", window.scrollY > 240);
+}, { passive: true });
+
+if (backToTopBtn) {
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function initMobileDashboardAndCollapsibles() {
+  const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
+  const blocks = document.querySelectorAll("section.block");
+
+  blocks.forEach((sec, idx) => {
+    const head = sec.querySelector(".block-head");
+    if (!head || head.querySelector(".mobile-collapse-btn")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mobile-collapse-btn";
+    btn.setAttribute("aria-label", "Toggle section");
+    const startCollapsed = isMobile() && idx > 0;
+    if (startCollapsed) sec.classList.add("is-collapsed");
+    btn.textContent = startCollapsed ? "+" : "−";
+    btn.setAttribute("aria-expanded", String(!startCollapsed));
+
+    btn.addEventListener("click", () => {
+      const collapsed = sec.classList.toggle("is-collapsed");
+      btn.textContent = collapsed ? "+" : "−";
+      btn.setAttribute("aria-expanded", String(!collapsed));
+    });
+
+    head.appendChild(btn);
+  });
+
+  const dossier = document.querySelector(".dossier-card");
+  if (dossier && !dossier.querySelector(".mobile-collapse-btn")) {
+    const eyebrow = dossier.querySelector(".eyebrow");
+    const nameEl = dossier.querySelector(".dossier-name");
+    const headerWrap = document.createElement("div");
+    headerWrap.className = "dossier-head-mobile";
+
+    const leftWrap = document.createElement("div");
+    if (eyebrow) leftWrap.appendChild(eyebrow);
+    if (nameEl) leftWrap.appendChild(nameEl);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mobile-collapse-btn";
+    btn.setAttribute("aria-label", "Toggle engineer dossier");
+    if (isMobile()) dossier.classList.add("is-collapsed");
+    btn.textContent = isMobile() ? "+" : "−";
+    btn.setAttribute("aria-expanded", String(!isMobile()));
+
+    btn.addEventListener("click", () => {
+      const collapsed = dossier.classList.toggle("is-collapsed");
+      btn.textContent = collapsed ? "+" : "−";
+      btn.setAttribute("aria-expanded", String(!collapsed));
+    });
+
+    headerWrap.append(leftWrap, btn);
+    dossier.prepend(headerWrap);
+  }
+
+  document.querySelectorAll(".mdash-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.querySelector(btn.dataset.jump);
+      if (!target) return;
+      if (target.classList.contains("is-collapsed")) {
+        target.classList.remove("is-collapsed");
+        const toggle = target.querySelector(".mobile-collapse-btn");
+        if (toggle) {
+          toggle.textContent = "−";
+          toggle.setAttribute("aria-expanded", "true");
+        }
+      }
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+initMobileDashboardAndCollapsibles();
