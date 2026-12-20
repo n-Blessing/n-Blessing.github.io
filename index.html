@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blessing Namara — Product &amp; Cloud Engineer building React/TypeScript &amp; Go interfaces and reliable AWS EKS, Terraform, and CI/CD infrastructure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blessing Namara | Product &amp; Cloud Engineer" />
+  <meta property="og:description" content="Portfolio of Blessing Namara: full-stack product engineering, UI/UX systems, AWS EKS, Terraform, and AI/security tooling." />
+  <meta property="og:url" content="https://n-blessing.github.io/" />
+  <meta property="og:image" content="https://n-blessing.github.io/assets/bedrock-architecture.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blessing Namara | Product &amp; Cloud Engineer" />
+  <meta name="twitter:description" content="Portfolio of Blessing Namara: full-stack product engineering, UI/UX systems, AWS EKS, Terraform, and AI/security tooling." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none';" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Blessing Namara | Product &amp; Cloud Engineer</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -143,21 +153,30 @@
         </div>
         <div class="proof-grid">
           <figure class="proof-card">
-            <img src="assets/bedrock-architecture.png" alt="Project Bedrock 11-microservice Amazon EKS architecture diagram" loading="lazy" />
+            <button class="proof-trigger" type="button" data-full="assets/bedrock-architecture.png" data-title="Project Bedrock Architecture (Amazon EKS v1.37)" data-caption="11 microservices, ECR image scanning, ElastiCache Redis, GitHub OIDC &amp; EKS Pod Identity." aria-label="Expand Project Bedrock architecture diagram">
+              <img src="assets/bedrock-architecture.png" alt="Project Bedrock 11-microservice Amazon EKS architecture diagram" loading="lazy" />
+              <span class="proof-zoom-badge" aria-hidden="true">Expand ↗</span>
+            </button>
             <figcaption>
               <strong>Project Bedrock Architecture (Amazon EKS v1.37)</strong>
               <span>11 microservices, ECR image scanning, ElastiCache Redis, GitHub OIDC &amp; EKS Pod Identity.</span>
             </figcaption>
           </figure>
           <figure class="proof-card">
-            <img src="assets/grafana-boutique.png" alt="Grafana cluster telemetry dashboard for Project Bedrock on Amazon EKS" loading="lazy" />
+            <button class="proof-trigger" type="button" data-full="assets/grafana-boutique.png" data-title="Grafana Observability (kube-prometheus-stack)" data-caption="Live pod CPU, memory &amp; cluster health monitoring verified during 49/49 Bedrock checks." aria-label="Expand Grafana observability dashboard screenshot">
+              <img src="assets/grafana-boutique.png" alt="Grafana cluster telemetry dashboard for Project Bedrock on Amazon EKS" loading="lazy" />
+              <span class="proof-zoom-badge" aria-hidden="true">Expand ↗</span>
+            </button>
             <figcaption>
               <strong>Grafana Observability (kube-prometheus-stack)</strong>
               <span>Live pod CPU, memory &amp; cluster health monitoring verified during 49/49 Bedrock checks.</span>
             </figcaption>
           </figure>
           <figure class="proof-card">
-            <img src="assets/muchtodo-alb.png" alt="MuchTodo Go backend API responding through AWS Application Load Balancer" loading="lazy" />
+            <button class="proof-trigger" type="button" data-full="assets/muchtodo-alb.png" data-title="MuchTodo Go Backend via AWS ALB" data-caption="Containerized Go service on private subnet verified end-to-end behind AWS Application Load Balancer." aria-label="Expand MuchTodo ALB verification screenshot">
+              <img src="assets/muchtodo-alb.png" alt="MuchTodo Go backend API responding through AWS Application Load Balancer" loading="lazy" />
+              <span class="proof-zoom-badge" aria-hidden="true">Expand ↗</span>
+            </button>
             <figcaption>
               <strong>MuchTodo Go Backend via AWS ALB</strong>
               <span>Containerized Go service on private subnet verified end-to-end behind AWS Application Load Balancer.</span>
@@ -339,8 +358,26 @@
     </div>
   </dialog>
 
+  <dialog id="lightbox-modal" class="modal lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-card">
+      <div class="modal-head">
+        <div>
+          <span class="kicker">Visual Verification</span>
+          <h3 id="lightbox-title"></h3>
+        </div>
+        <button class="modal-close" id="lightbox-close" type="button" aria-label="Close image preview">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
-    <span class="up-chevron" aria-hidden="true">&lt;</span>
+    <svg class="up-chevron-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
   </button>
 
   <script src="app.js"></script>

@@ -297,7 +297,8 @@ function renderProjects(filter) {
       built: project.built,
       highlights: project.highlights,
       tags: project.tags,
-      links: project.links
+      links: project.links,
+      isProject: true
     }));
     cardKeybind(row);
     grid.appendChild(row);
@@ -320,6 +321,7 @@ function renderNotes() {
     card.className = "note-card";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Read field note: ${note.title}`);
 
     const tag = document.createElement("span");
     tag.className = "entry-cat";
@@ -340,7 +342,8 @@ function renderNotes() {
       built: note.built,
       highlights: note.highlights,
       tags: ["Field Note", "Production Lesson"],
-      links: []
+      links: [],
+      isProject: false
     }));
     cardKeybind(card);
     notesGrid.appendChild(card);
@@ -382,6 +385,12 @@ function openModal(item) {
     a.textContent = link.label;
     foot.appendChild(a);
   }
+  if (item.isProject && item.links.length === 0) {
+    const note = document.createElement("p");
+    note.className = "modal-private-note";
+    note.textContent = "Private / client repository — walkthrough available on a call.";
+    foot.appendChild(note);
+  }
 
   modal.showModal();
 }
@@ -391,6 +400,33 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 
+const lightboxModal = document.getElementById("lightbox-modal");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxTitle = document.getElementById("lightbox-title");
+const lightboxCaption = document.getElementById("lightbox-caption");
+
+function openLightbox(trigger) {
+  if (!lightboxModal || !lightboxImg) return;
+  const img = trigger.querySelector("img");
+  lightboxImg.src = trigger.dataset.full || (img ? img.src : "");
+  lightboxImg.alt = img ? img.alt : (trigger.dataset.title || "");
+  if (lightboxTitle) lightboxTitle.textContent = trigger.dataset.title || "";
+  if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.caption || "";
+  lightboxModal.showModal();
+}
+
+document.querySelectorAll(".proof-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", () => openLightbox(trigger));
+});
+
+if (lightboxModal) {
+  const closeBtn = document.getElementById("lightbox-close");
+  if (closeBtn) closeBtn.addEventListener("click", () => lightboxModal.close());
+  lightboxModal.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) lightboxModal.close();
+  });
+}
+
 for (const btn of filterButtons) {
   btn.addEventListener("click", () => {
     for (const b of filterButtons) b.classList.remove("active");
@@ -399,9 +435,27 @@ for (const btn of filterButtons) {
   });
 }
 
-themeBtn.addEventListener("click", () => {
-  const isInk = document.body.classList.toggle("ink-mode");
+function applyTheme(isInk) {
+  document.body.classList.toggle("ink-mode", isInk);
   themeBtn.textContent = isInk ? "Paper Mode" : "Ink Mode";
+}
+
+try {
+  if (localStorage.getItem("portfolio-theme") === "ink") {
+    applyTheme(true);
+  }
+} catch {
+  // Ignore storage restrictions
+}
+
+themeBtn.addEventListener("click", () => {
+  const isInk = !document.body.classList.contains("ink-mode");
+  applyTheme(isInk);
+  try {
+    localStorage.setItem("portfolio-theme", isInk ? "ink" : "paper");
+  } catch {
+    // Ignore storage restrictions
+  }
 });
 
 document.getElementById("copy-email-btn").addEventListener("click", async (e) => {
