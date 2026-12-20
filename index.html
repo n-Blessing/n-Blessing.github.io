@@ -12,27 +12,36 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Blessing Namara | Product &amp; Cloud Engineer" />
   <meta name="twitter:description" content="Portfolio of Blessing Namara: full-stack product engineering, UI/UX systems, AWS EKS, Terraform, and AI/security tooling." />
+  <meta name="theme-color" content="#000000" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none';" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
   <title>Blessing Namara | Product &amp; Cloud Engineer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <div class="masthead-left">
         <a class="monogram" href="#top">Blessing Namara</a>
-        <span class="edition">Product &amp; Cloud Engineering · Kigali (UTC+2)</span>
+        <span class="edition" id="header-clock">Kigali (UTC+2)</span>
       </div>
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Selected Work</a>
+        <a href="#work">Work</a>
         <a href="#proof">Architecture</a>
         <a href="#skills">Capabilities</a>
-        <a href="#notes">Field Notes</a>
+        <a href="#notes">Notes</a>
         <a href="#experience">Timeline</a>
       </nav>
       <div class="masthead-right">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle paper or ink theme">Ink Mode</button>
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick search (Command K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <span class="cmd-trigger-text">Search</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme">Light</button>
         <a class="pill-cta" href="https://cal.com/blessing-namara-2o4kmz" target="_blank" rel="noopener noreferrer">Let's Talk</a>
       </div>
     </div>
@@ -41,9 +50,10 @@
   <div id="top" class="wrap page-grid">
     <aside class="rail" aria-label="Engineer Dossier">
       <div class="dossier-card">
-        <p class="eyebrow">Available · Remote Worldwide</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Available · Remote Worldwide</p>
         <h2 class="dossier-name">Blessing Namara</h2>
         <p class="dossier-role">Product &amp; Cloud Engineer · Full-Stack Web &amp; UI/UX · AWS / EKS / Terraform</p>
+        <div class="live-clock" id="live-clock" aria-live="polite"></div>
 
         <dl class="facts">
           <div>
@@ -384,6 +394,25 @@
     </div>
   </dialog>
 
-  <script src="app.js"></script>
+  <dialog id="cmd-modal" class="modal cmd-modal" aria-label="Quick search and commands">
+    <div class="cmd-card">
+      <div class="cmd-input-row">
+        <svg class="cmd-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input id="cmd-input" type="search" placeholder="Search projects, notes, or actions..." autocomplete="off" spellcheck="false" aria-label="Search projects, notes, or actions" />
+        <button class="cmd-esc" id="cmd-close" type="button" aria-label="Close command palette">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Search results"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=2"></script>
 </body>
 </html>

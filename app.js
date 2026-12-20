@@ -463,13 +463,15 @@ for (const btn of filterButtons) {
   });
 }
 
-function applyTheme(isInk) {
-  document.body.classList.toggle("ink-mode", isInk);
-  themeBtn.textContent = isInk ? "Paper Mode" : "Ink Mode";
+function applyTheme(isLight) {
+  document.body.classList.toggle("light-mode", isLight);
+  themeBtn.textContent = isLight ? "Dark" : "Light";
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", isLight ? "#ffffff" : "#000000");
 }
 
 try {
-  if (localStorage.getItem("portfolio-theme") === "ink") {
+  if (localStorage.getItem("portfolio-theme-v2") === "light") {
     applyTheme(true);
   }
 } catch {
@@ -477,27 +479,80 @@ try {
 }
 
 themeBtn.addEventListener("click", () => {
-  const isInk = !document.body.classList.contains("ink-mode");
-  applyTheme(isInk);
+  const isLight = !document.body.classList.contains("light-mode");
+  applyTheme(isLight);
   try {
-    localStorage.setItem("portfolio-theme", isInk ? "ink" : "paper");
+    localStorage.setItem("portfolio-theme-v2", isLight ? "light" : "dark");
   } catch {
     // Ignore storage restrictions
   }
 });
 
-document.getElementById("copy-email-btn").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
+async function copyEmail(btn) {
   try {
     await navigator.clipboard.writeText("blessingnmr5@gmail.com");
-    btn.textContent = "Copied!";
+    if (btn) btn.textContent = "Copied!";
   } catch {
-    btn.textContent = "blessingnmr5@gmail.com";
+    if (btn) btn.textContent = "blessingnmr5@gmail.com";
   }
-  setTimeout(() => {
-    btn.textContent = "Copy blessingnmr5@gmail.com";
-  }, 2000);
+  if (btn) {
+    setTimeout(() => {
+      btn.textContent = "Copy blessingnmr5@gmail.com";
+    }, 2000);
+  }
+}
+
+document.getElementById("copy-email-btn").addEventListener("click", (e) => {
+  copyEmail(e.currentTarget);
 });
+
+function jumpToTarget(selector) {
+  const target = document.querySelector(selector);
+  if (!target) return;
+  const section = target.closest("section.block") || target;
+  if (section.classList.contains("is-collapsed")) {
+    section.classList.remove("is-collapsed");
+    const toggle = section.querySelector(".mobile-collapse-btn");
+    if (toggle) {
+      toggle.textContent = "−";
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  }
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function updateLiveClock() {
+  const dossierClock = document.getElementById("live-clock");
+  const headerClock = document.getElementById("header-clock");
+  try {
+    const now = new Date();
+    const kigaliTime = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Kigali",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).format(now);
+    const kigaliHour = Number(new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Kigali",
+      hour: "numeric",
+      hour12: false
+    }).format(now));
+    const localOffsetMin = -now.getTimezoneOffset();
+    const kigaliOffsetMin = 120;
+    const diffHours = Math.round((localOffsetMin - kigaliOffsetMin) / 60);
+    const online = kigaliHour >= 8 && kigaliHour < 20;
+    const statusText = online ? "Working hours" : "Offline · replies morning";
+
+    let diffLabel = "Same timezone";
+    if (diffHours > 0) diffLabel = `${diffHours}h behind you`;
+    if (diffHours < 0) diffLabel = `${Math.abs(diffHours)}h ahead of you`;
+
+    if (headerClock) headerClock.textContent = `Kigali ${kigaliTime} · UTC+2`;
+    if (dossierClock) dossierClock.textContent = `Kigali ${kigaliTime} · ${diffLabel} · ${statusText}`;
+  } catch {
+    if (dossierClock) dossierClock.textContent = "Kigali (UTC+2)";
+  }
+}
 
 function initMobileDashboardAndCollapsibles() {
   const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
@@ -555,23 +610,207 @@ function initMobileDashboardAndCollapsibles() {
   }
 
   document.querySelectorAll(".mdash-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.querySelector(btn.dataset.jump);
-      if (!target) return;
-      const section = target.closest("section.block") || target;
-      if (section.classList.contains("is-collapsed")) {
-        section.classList.remove("is-collapsed");
-        const toggle = section.querySelector(".mobile-collapse-btn");
-        if (toggle) {
-          toggle.textContent = "−";
-          toggle.setAttribute("aria-expanded", "true");
-        }
+    btn.addEventListener("click", () => jumpToTarget(btn.dataset.jump));
+  });
+}
+
+function initCommandPalette() {
+  const cmdModal = document.getElementById("cmd-modal");
+  const cmdTrigger = document.getElementById("cmd-trigger");
+  const cmdClose = document.getElementById("cmd-close");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdList = document.getElementById("cmd-list");
+  if (!cmdModal || !cmdInput || !cmdList) return;
+
+  const proofItems = Array.from(document.querySelectorAll(".proof-trigger")).map((el) => ({
+    group: "Architecture & Proof",
+    title: el.dataset.title || "Diagram",
+    sub: "Lightbox",
+    keywords: `${el.dataset.title || ""} ${el.dataset.caption || ""} diagram proof architecture`,
+    run: () => openLightbox(el)
+  }));
+
+  const items = [
+    {
+      group: "Quick Actions",
+      title: "Book a Call (Cal.com)",
+      sub: "↗",
+      keywords: "call meeting schedule contact cal",
+      run: () => window.open("https://cal.com/blessing-namara-2o4kmz", "_blank", "noopener,noreferrer")
+    },
+    {
+      group: "Quick Actions",
+      title: "Download CV (PDF)",
+      sub: "cv.pdf",
+      keywords: "resume cv pdf download",
+      run: () => {
+        const a = document.createElement("a");
+        a.href = "cv.pdf";
+        a.download = "Blessing_Namara_CV.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       }
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    },
+    {
+      group: "Quick Actions",
+      title: "Copy Email Address",
+      sub: "blessingnmr5@gmail.com",
+      keywords: "email copy contact gmail",
+      run: () => copyEmail(document.getElementById("copy-email-btn"))
+    },
+    {
+      group: "Quick Actions",
+      title: "Toggle Dark / Light Theme",
+      sub: "Theme",
+      keywords: "dark light theme mode pitch black",
+      run: () => themeBtn.click()
+    },
+    { group: "Quick Actions", title: "Jump to Selected Work", sub: "#work", keywords: "projects portfolio", run: () => jumpToTarget("#work") },
+    { group: "Quick Actions", title: "Jump to Architecture Diagrams", sub: "#proof", keywords: "diagrams proof eks grafana", run: () => jumpToTarget("#proof") },
+    { group: "Quick Actions", title: "Jump to Capabilities", sub: "#skills", keywords: "skills stack", run: () => jumpToTarget("#skills") },
+    { group: "Quick Actions", title: "Jump to Field Notes", sub: "#field-notes", keywords: "notes war stories", run: () => jumpToTarget("#field-notes") },
+    { group: "Quick Actions", title: "Jump to Experience Timeline", sub: "#experience", keywords: "experience education timeline", run: () => jumpToTarget("#experience") },
+    ...proofItems,
+    ...PROJECTS.map((p) => ({
+      group: "Projects",
+      title: p.title,
+      sub: p.status,
+      keywords: `${p.title} ${p.summary} ${p.categoryLabel} ${p.tags.join(" ")}`,
+      run: () => openModal({
+        categoryLabel: `${p.categoryLabel} · ${p.status}`,
+        title: p.title,
+        summary: p.summary,
+        problem: p.problem,
+        built: p.built,
+        highlights: p.highlights,
+        tags: p.tags,
+        links: p.links,
+        isProject: true
+      })
+    })),
+    ...FIELD_NOTES.map((n) => ({
+      group: "Field Notes",
+      title: n.title,
+      sub: n.tag,
+      keywords: `${n.title} ${n.tag} ${n.preview}`,
+      run: () => openModal({
+        categoryLabel: n.tag,
+        title: n.title,
+        summary: n.preview,
+        problem: n.problem,
+        built: n.built,
+        highlights: n.highlights,
+        tags: ["Field Note", "Production Lesson"],
+        links: [],
+        isProject: false
+      })
+    }))
+  ];
+
+  let activeIdx = 0;
+  let visibleButtons = [];
+
+  function setActive(nextIdx) {
+    if (visibleButtons.length === 0) return;
+    activeIdx = (nextIdx + visibleButtons.length) % visibleButtons.length;
+    visibleButtons.forEach((b, i) => b.classList.toggle("is-active", i === activeIdx));
+    visibleButtons[activeIdx].scrollIntoView({ block: "nearest" });
+  }
+
+  function renderCmdList(query) {
+    cmdList.replaceChildren();
+    visibleButtons = [];
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? items.filter((it) => `${it.title} ${it.sub} ${it.keywords}`.toLowerCase().includes(q))
+      : items;
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "cmd-empty";
+      empty.textContent = `No results for "${query}".`;
+      cmdList.appendChild(empty);
+      return;
+    }
+
+    const groups = new Map();
+    for (const item of filtered) {
+      if (!groups.has(item.group)) groups.set(item.group, []);
+      groups.get(item.group).push(item);
+    }
+
+    for (const [groupName, groupItems] of groups) {
+      const label = document.createElement("div");
+      label.className = "cmd-group-label";
+      label.textContent = groupName;
+      cmdList.appendChild(label);
+
+      for (const item of groupItems) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cmd-item";
+        btn.setAttribute("role", "option");
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = item.title;
+
+        const subSpan = document.createElement("span");
+        subSpan.className = "cmd-item-sub";
+        subSpan.textContent = item.sub;
+
+        btn.append(titleSpan, subSpan);
+        btn.addEventListener("click", () => {
+          cmdModal.close();
+          item.run();
+        });
+        cmdList.appendChild(btn);
+        visibleButtons.push(btn);
+      }
+    }
+    activeIdx = 0;
+    if (visibleButtons[0]) visibleButtons[0].classList.add("is-active");
+  }
+
+  function openCmd() {
+    cmdInput.value = "";
+    renderCmdList("");
+    if (!cmdModal.open) cmdModal.showModal();
+    requestAnimationFrame(() => cmdInput.focus());
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener("click", openCmd);
+  if (cmdClose) cmdClose.addEventListener("click", () => cmdModal.close());
+  cmdModal.addEventListener("click", (e) => {
+    if (e.target === cmdModal) cmdModal.close();
+  });
+
+  cmdInput.addEventListener("input", () => renderCmdList(cmdInput.value));
+  cmdInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive(activeIdx + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive(activeIdx - 1);
+    } else if (e.key === "Enter" && visibleButtons[activeIdx]) {
+      e.preventDefault();
+      visibleButtons[activeIdx].click();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdModal.open) cmdModal.close();
+      else openCmd();
+    }
   });
 }
 
 renderProjects("all");
 renderNotes();
 initMobileDashboardAndCollapsibles();
+updateLiveClock();
+setInterval(updateLiveClock, 30000);
+initCommandPalette();
