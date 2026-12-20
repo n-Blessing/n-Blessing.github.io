@@ -100,13 +100,6 @@
           </div>
         </div>
 
-        <div class="mobile-dash" aria-label="Mobile Quick Navigation">
-          <button class="mdash-btn" data-jump="#work" type="button">Projects <span>11</span></button>
-          <button class="mdash-btn" data-jump="#proof" type="button">Diagrams <span>3</span></button>
-          <button class="mdash-btn" data-jump="#skills" type="button">Capabilities <span>4</span></button>
-          <button class="mdash-btn" data-jump="#field-notes" type="button">Field Notes <span>4</span></button>
-        </div>
-
         <div class="highlight-ribbon">
           <div class="ribbon-item">
             <strong>49 / 49</strong>
@@ -125,6 +118,13 @@
             <span>70% Less Polling · 20+ UI Screens</span>
           </div>
         </div>
+
+        <nav class="mobile-dash" aria-label="Jump to section">
+          <button class="mdash-btn" data-jump="#work" type="button">Projects <span>11</span></button>
+          <button class="mdash-btn" data-jump="#proof" type="button">Diagrams <span>3</span></button>
+          <button class="mdash-btn" data-jump="#skills" type="button">Capabilities <span>4</span></button>
+          <button class="mdash-btn" data-jump="#field-notes" type="button">Field Notes <span>4</span></button>
+        </nav>
       </section>
 
       <section id="work" class="block">
@@ -367,14 +367,17 @@
 
   <dialog id="lightbox-modal" class="modal lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-card">
-      <div class="modal-head">
-        <div>
+      <div class="modal-head lightbox-head">
+        <div class="lightbox-title-wrap">
           <span class="kicker">Visual Verification</span>
           <h3 id="lightbox-title"></h3>
         </div>
-        <button class="modal-close" id="lightbox-close" type="button" aria-label="Close image preview">×</button>
+        <div class="lightbox-actions">
+          <button class="lightbox-zoom-btn" id="lightbox-zoom" type="button" aria-pressed="false" aria-label="Toggle zoom">Zoom 2×</button>
+          <button class="modal-close" id="lightbox-close" type="button" aria-label="Close image preview">×</button>
+        </div>
       </div>
-      <div class="lightbox-stage">
+      <div class="lightbox-stage" id="lightbox-stage">
         <img id="lightbox-img" src="" alt="" />
       </div>
       <p class="lightbox-caption" id="lightbox-caption"></p>

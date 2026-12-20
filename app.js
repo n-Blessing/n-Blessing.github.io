@@ -402,16 +402,31 @@ modal.addEventListener("click", (e) => {
 
 const lightboxModal = document.getElementById("lightbox-modal");
 const lightboxImg = document.getElementById("lightbox-img");
+const lightboxStage = document.getElementById("lightbox-stage");
+const lightboxZoomBtn = document.getElementById("lightbox-zoom");
 const lightboxTitle = document.getElementById("lightbox-title");
 const lightboxCaption = document.getElementById("lightbox-caption");
 
+function setLightboxZoom(zoomed) {
+  if (!lightboxStage || !lightboxZoomBtn) return;
+  lightboxStage.classList.toggle("is-zoomed", zoomed);
+  lightboxZoomBtn.classList.toggle("active", zoomed);
+  lightboxZoomBtn.setAttribute("aria-pressed", String(zoomed));
+  lightboxZoomBtn.textContent = zoomed ? "Fit" : "Zoom 2×";
+  if (!zoomed) {
+    lightboxStage.scrollTop = 0;
+    lightboxStage.scrollLeft = 0;
+  }
+}
+
 function openLightbox(trigger) {
   if (!lightboxModal || !lightboxImg) return;
-  const img = trigger.querySelector("img");
+  const img = trigger.closest(".proof-card")?.querySelector("img") || trigger.querySelector("img");
   lightboxImg.src = trigger.dataset.full || (img ? img.src : "");
   lightboxImg.alt = img ? img.alt : (trigger.dataset.title || "");
   if (lightboxTitle) lightboxTitle.textContent = trigger.dataset.title || "";
   if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.caption || "";
+  setLightboxZoom(false);
   lightboxModal.showModal();
 }
 
@@ -422,6 +437,19 @@ document.querySelectorAll(".proof-trigger, .proof-expand-btn").forEach((trigger)
 if (lightboxModal) {
   const closeBtn = document.getElementById("lightbox-close");
   if (closeBtn) closeBtn.addEventListener("click", () => lightboxModal.close());
+  if (lightboxZoomBtn) {
+    lightboxZoomBtn.addEventListener("click", () => {
+      const next = !lightboxStage?.classList.contains("is-zoomed");
+      setLightboxZoom(next);
+    });
+  }
+  if (lightboxImg) {
+    lightboxImg.addEventListener("click", () => {
+      const next = !lightboxStage?.classList.contains("is-zoomed");
+      setLightboxZoom(next);
+    });
+  }
+  lightboxModal.addEventListener("close", () => setLightboxZoom(false));
   lightboxModal.addEventListener("click", (e) => {
     if (e.target === lightboxModal) lightboxModal.close();
   });
