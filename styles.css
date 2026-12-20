@@ -659,15 +659,17 @@ body.ink-mode .filter-btn:hover {
 
 @media (max-width: 900px) {
   .page-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding: 24px 0 48px;
   }
   .main-col {
     order: -1;
+    min-width: 0;
   }
   .rail {
     position: static;
+    min-width: 0;
   }
   .edition,
   .nav {
@@ -951,6 +953,8 @@ body.ink-mode .filter-btn:hover {
     flex-wrap: nowrap;
     gap: 8px;
     margin-top: 14px;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
