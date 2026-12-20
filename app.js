@@ -415,7 +415,7 @@ function openLightbox(trigger) {
   lightboxModal.showModal();
 }
 
-document.querySelectorAll(".proof-trigger").forEach((trigger) => {
+document.querySelectorAll(".proof-trigger, .proof-expand-btn").forEach((trigger) => {
   trigger.addEventListener("click", () => openLightbox(trigger));
 });
 
@@ -470,19 +470,6 @@ document.getElementById("copy-email-btn").addEventListener("click", async (e) =>
     btn.textContent = "Copy blessingnmr5@gmail.com";
   }, 2000);
 });
-
-const backToTopBtn = document.getElementById("back-to-top");
-
-window.addEventListener("scroll", () => {
-  if (!backToTopBtn) return;
-  backToTopBtn.classList.toggle("visible", window.scrollY > 240);
-}, { passive: true });
-
-if (backToTopBtn) {
-  backToTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
 
 function initMobileDashboardAndCollapsibles() {
   const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
@@ -543,9 +530,10 @@ function initMobileDashboardAndCollapsibles() {
     btn.addEventListener("click", () => {
       const target = document.querySelector(btn.dataset.jump);
       if (!target) return;
-      if (target.classList.contains("is-collapsed")) {
-        target.classList.remove("is-collapsed");
-        const toggle = target.querySelector(".mobile-collapse-btn");
+      const section = target.closest("section.block") || target;
+      if (section.classList.contains("is-collapsed")) {
+        section.classList.remove("is-collapsed");
+        const toggle = section.querySelector(".mobile-collapse-btn");
         if (toggle) {
           toggle.textContent = "−";
           toggle.setAttribute("aria-expanded", "true");
