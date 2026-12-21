@@ -1978,6 +1978,27 @@
     border-color: rgba(210, 62, 62, 0.72) !important;
   }
 
+
+  /* Gentle continuous pendulum sway mirroring the dangling red phone */
+  .chandelier-btn {
+    transform-origin: 50% 0% !important;
+    animation: lamp-gentle-sway 5.6s ease-in-out infinite alternate !important;
+    will-change: transform;
+  }
+  .chandelier-btn:hover {
+    animation-duration: 3.2s !important;
+  }
+  @keyframes lamp-gentle-sway {
+    from { transform: rotate(-2.2deg); }
+    to   { transform: rotate(2.2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chandelier-btn,
+    .dangling-phone {
+      animation: none !important;
+    }
+  }
+
 </style>
 </head>
 <body class="name-serif">
