@@ -1978,7 +1978,7 @@
       <h1>Cloud &amp; Product<em>Engineer</em></h1>
       <div class="right-note">
         <p>I design and build calm, dependable web products and cloud systems — from first sketch to production.</p>
-        <a class="cta-link" href="mailto:blessingnmr5@gmail.com">Let's chat <span aria-hidden="true">↗</span></a>
+        <a class="cta-link" href="mailto:blessingnmr5@gmail.com?subject=Hello%20Blessing">Let's chat <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
@@ -2058,7 +2058,7 @@
           </a>
           <div class="dial-btns">
             <a class="dbtn active" href="https://github.com/n-Blessing" target="_blank" rel="noopener noreferrer" data-code="01 ↗" data-dial="github.com/n-Blessing">GitHub</a>
-            <a class="dbtn" href="mailto:blessingnmr5@gmail.com" data-code="02 ↗" data-dial="blessingnmr5@gmail.com">Email</a>
+            <a class="dbtn" href="mailto:blessingnmr5@gmail.com?subject=Hello%20Blessing" data-code="02 ↗" data-dial="blessingnmr5@gmail.com">Email</a>
             <a class="dbtn" href="https://www.linkedin.com/in/blessing-namara-a2725a292" target="_blank" rel="noopener noreferrer" data-code="03 ↗" data-dial="linkedin.com/in/blessing-namara">LinkedIn</a>
             <a class="dbtn" href="https://x.com/n_blessing_" target="_blank" rel="noopener noreferrer" data-code="04 ↗" data-dial="x.com/n_blessing_">X</a>
           </div>
@@ -2891,6 +2891,49 @@
       };
       b.addEventListener("mouseenter", activate);
       b.addEventListener("focus", activate);
+    });
+  }
+
+
+  // --- Guarantee instant Email feedback: copy to clipboard + open preset mailto ---
+  function copyEmailFeedback(e) {
+    const email = "blessingnmr5@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).catch(() => {});
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+    }
+    const out = document.getElementById("dialOut");
+    const code = document.getElementById("dialCode");
+    if (out && code) {
+      const prevOut = out.textContent;
+      const prevCode = code.textContent;
+      out.textContent = "Copied: " + email;
+      code.textContent = "COPIED ✓";
+      setTimeout(() => {
+        if (out.textContent === "Copied: " + email) {
+          out.textContent = email;
+          code.textContent = "02 ↗";
+        }
+      }, 2200);
+    }
+  }
+  document.querySelectorAll('a[href^="mailto:blessingnmr5@gmail.com"]').forEach((a) => {
+    a.addEventListener("click", copyEmailFeedback);
+  });
+  const dsEl = document.getElementById("dialScreen");
+  if (dsEl) {
+    dsEl.addEventListener("click", (e) => {
+      if ((dsEl.getAttribute("href") || "").startsWith("mailto:")) {
+        copyEmailFeedback(e);
+      }
     });
   }
 
