@@ -3315,6 +3315,18 @@
       `;
     }).join("");
     const dwRows = Array.from(dominoLedger.querySelectorAll(".dw-row"));
+    function closeAllDw() {
+      openIdx = -1;
+      dwRows.forEach((r) => {
+        r.classList.remove("is-open");
+        const btn = r.querySelector(".dw-trigger");
+        if (btn) {
+          btn.setAttribute("aria-expanded", "false");
+          const act = btn.querySelector(".dw-action");
+          if (act) act.textContent = "Read +";
+        }
+      });
+    }
     dwRows.forEach((row, i) => {
       row.querySelector(".dw-trigger").addEventListener("click", () => {
         openIdx = openIdx === i ? -1 : i;
@@ -3326,6 +3338,14 @@
           btn.querySelector(".dw-action").textContent = isOpen ? "Close ×" : "Read +";
         });
       });
+      const board = row.querySelector(".dw-board");
+      if (board) {
+        board.title = "Double-click to tuck closed";
+        board.addEventListener("dblclick", (e) => {
+          if (e.target.closest("a, button")) return;
+          closeAllDw();
+        });
+      }
     });
     const plusRow = document.createElement("div");
     plusRow.className = "dw-row is-plus-row";
