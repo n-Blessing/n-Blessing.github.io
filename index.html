@@ -2335,7 +2335,7 @@
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+    transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
   }
   .dw-row.is-open .dw-drawer {
     grid-template-rows: 1fr;
@@ -2343,6 +2343,7 @@
   }
   .dw-drawer-inner {
     overflow: hidden;
+    contain: layout paint;
   }
   .dw-clip-pad {
     padding: 40px 4px 28px;
@@ -2352,6 +2353,12 @@
     width: 100%;
     padding: 40px clamp(20px, 3.8vw, 42px) 38px;
     isolation: isolate;
+  }
+  .dw-row:not(.is-open) .dw-board {
+    visibility: hidden;
+  }
+  .dw-row:not(.is-open) .dw-board-bg {
+    background-image: none;
   }
   .dw-board-bg {
     position: absolute;
@@ -2677,7 +2684,7 @@
   <section class="chat-band" id="lets-chat" aria-label="Contact">
     <div class="chat-card" id="chatCard">
       <div class="phone-slot" aria-hidden="true">
-        <div class="dangling-phone"><img src="assets/v2/img-08-487a0fd912.webp" alt=""></div>
+        <div class="dangling-phone"><img loading="lazy" decoding="async" src="assets/v2/img-08-487a0fd912.webp" alt=""></div>
       </div>
       <div class="chat-copy">
         <h2>Let's <em>talk</em></h2>
@@ -2885,7 +2892,7 @@
     // 3. Hypnotic Warped Checkerboard + Red Queen
     const c3 = document.createElement("div");
     c3.className = "pcard card-queen";
-    c3.innerHTML = `<canvas class="hypno-canvas"></canvas><img class="queen-img" src="assets/v2/img-09-c8014d52b5.webp" alt="Red chess queen">`;
+    c3.innerHTML = `<canvas class="hypno-canvas"></canvas><img class="queen-img" decoding="async" src="assets/v2/img-09-c8014d52b5.webp" alt="Red chess queen">`;
     frag.push(c3);
 
     // 4. Deep Red + Rolling Black "6" Pool Ball
@@ -3055,7 +3062,7 @@
   function makeCautionCard() {
     const el = document.createElement("div");
     el.className = "pcard caution-card";
-    el.innerHTML = `<img src="${CAUTION_URI}" alt="Caution: You will need me on your team">`;
+    el.innerHTML = `<img decoding="async" src="${CAUTION_URI}" alt="Caution: You will need me on your team">`;
     return el;
   }
 
@@ -3590,7 +3597,7 @@
     const el = document.createElement("div");
     el.className = "frame " + slots[idx];
     el.innerHTML = `
-      <div class="frame-img-wrap"><img src="${pl.src}" alt="${pl.title}"></div>
+      <div class="frame-img-wrap"><img loading="lazy" decoding="async" src="${pl.src}" alt="${pl.title}"></div>
       <div class="plaque"><strong>${pl.title}</strong><span>${pl.fig}</span></div>
     `;
     el.addEventListener("click", () => {
