@@ -2144,44 +2144,50 @@
   }
   .dw-eyebrow-row {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px 18px;
-    flex-wrap: wrap;
-    padding-bottom: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 16px;
     margin-bottom: 6px;
     border-bottom: 1px solid rgba(255,255,255,0.12);
   }
   body.warm-light .dw-eyebrow-row {
     border-bottom-color: rgba(30,25,19,0.16);
   }
-  .dw-eyebrow-left {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .dw-kicker {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--name-amber);
-  }
   .dw-title {
     font-family: "Instrument Serif", Georgia, serif;
     font-style: italic;
-    font-size: clamp(32px, 4vw, 46px);
+    font-size: clamp(38px, 4.8vw, 56px);
     font-weight: 400;
     line-height: 1;
     color: var(--ink);
   }
-  .dw-note {
+  .dw-sub {
     font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.06em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--name-amber);
+  }
+  .dw-domino.is-plus-domino {
+    background: linear-gradient(155deg, #241f19 0%, #15120e 100%);
+    border: 1.5px dashed var(--name-amber);
+    box-shadow: 0 3px 0 rgba(180,120,30,0.28), 0 7px 14px rgba(0,0,0,0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--name-amber);
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  body.warm-light .dw-domino.is-plus-domino {
+    background: linear-gradient(155deg, #fbf6e8 0%, #efe5c8 100%);
+    box-shadow: 0 3px 0 rgba(180,83,9,0.22), 0 6px 12px rgba(30,25,19,0.1);
+  }
+  .dw-row.is-plus-row .dw-row-title {
+    color: var(--name-amber);
   }
   .dw-ledger {
     display: flex;
@@ -2615,16 +2621,12 @@
 
   <section class="domino-work-section" id="selected-work" aria-label="Selected work">
     <div class="dw-eyebrow-row">
-      <div class="dw-eyebrow-left">
-        <span class="dw-kicker">Selected Work</span>
-        <h2 class="dw-title">Tap a domino to unclip the build.</h2>
-      </div>
-      <span class="dw-note">6 core builds · One open at a time</span>
+      <h2 class="dw-title">Selected Work</h2>
+      <span class="dw-sub">Tap a domino to unclip the build.</span>
     </div>
     <div class="dw-ledger" id="dominoLedger"></div>
     <div class="dw-footer">
       <span>5 more builds archived · <a href="https://github.com/n-Blessing" target="_blank" rel="noopener">GitHub ↗</a></span>
-      <button type="button" class="dw-plus-btn" id="dwPlusBtn">+ Your project next?</button>
     </div>
   </section>
 
@@ -3325,6 +3327,19 @@
         });
       });
     });
+    const plusRow = document.createElement("div");
+    plusRow.className = "dw-row is-plus-row";
+    plusRow.innerHTML = `
+      <button class="dw-trigger" type="button" id="dwPlusBtn">
+        <span class="dw-domino is-plus-domino" aria-hidden="true">+</span>
+        <span class="dw-meta">
+          <span class="dw-row-title">Your project next?</span>
+          <span class="dw-row-sub">Start a conversation · Open for work &amp; collabs</span>
+        </span>
+        <span class="dw-action">Write →</span>
+      </button>
+    `;
+    dominoLedger.appendChild(plusRow);
   }
   const dwPlusBtn = document.getElementById("dwPlusBtn");
   if (dwPlusBtn) dwPlusBtn.addEventListener("click", openInquiry);
